@@ -63,7 +63,7 @@ func main() {
 		} else {
 			status_battery = "BAT"
 			for _, battery := range batteries {
-				percent_battery := int(battery.Current / battery.Full) * 100
+				percent_battery := int(battery.Current / battery.Full * 100)
 				bar_battery := GenerateBatteryBar(percent_battery)
 				status_battery += fmt.Sprintf(" %d%s %s", percent_battery, "%", bar_battery)
 			}
